@@ -20,6 +20,9 @@ export default function Footer() {
                 {a.label}
               </Link>
             ))}
+            <Link href="/13-salario" className="py-2 text-suave hover:text-ouro">
+              13º salário
+            </Link>
             <div className="flex gap-2.5">
               <a
                 href={INSTAGRAM_URL}

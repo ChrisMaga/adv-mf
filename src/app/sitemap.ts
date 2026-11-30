@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/previdenciario`, lastModified: agora, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/trabalhista`, lastModified: agora, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/isencoes-fiscais`, lastModified: agora, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/13-salario`, lastModified: agora, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/privacidade`, lastModified: agora, changeFrequency: "yearly", priority: 0.2 },
   ];
 }

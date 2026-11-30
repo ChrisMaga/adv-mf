@@ -11,6 +11,7 @@ const mensagens: Record<string, string> = {
   "/previdenciario": "Olá, gostaria de falar sobre aposentadoria ou INSS.",
   "/trabalhista": "Olá, gostaria de falar sobre um problema trabalhista.",
   "/isencoes-fiscais": "Olá, gostaria de falar sobre isenções e direitos PcD.",
+  "/13-salario": "Olá, tenho uma dúvida sobre o meu 13º salário.",
 };
 
 export default function FloatingButtons() {

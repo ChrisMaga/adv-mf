@@ -25,6 +25,14 @@ export type AreaPageProps = {
   faqTitulo: string;
   faqs: Pergunta[];
   ctaTitulo: string;
+  /** Opcionais para páginas de guia (ex.: 13º salário) */
+  situacoesEyebrow?: string;
+  documentosEyebrow?: string;
+  documentosTitulo?: string;
+  /** Bloco extra exibido logo depois das situações (ex.: calculadora) */
+  extra?: React.ReactNode;
+  /** Botão secundário do topo (padrão: "Ver situações que atendemos") */
+  heroSecundario?: { label: string; href: string };
 };
 
 /** Modelo das páginas de área (Previdenciário, Trabalhista, Isenções). */
@@ -62,8 +70,8 @@ export default function AreaPage(p: AreaPageProps) {
               <WhatsAppIcon />
               Falar sobre o meu caso
             </a>
-            <a href="#situacoes" className="btn-contorno">
-              Ver situações que atendemos
+            <a href={p.heroSecundario?.href ?? "#situacoes"} className="btn-contorno">
+              {p.heroSecundario?.label ?? "Ver situações que atendemos"}
             </a>
           </div>
         </div>
@@ -73,7 +81,7 @@ export default function AreaPage(p: AreaPageProps) {
       <section id="situacoes" className="bg-gelo">
         <div className="container-site flex flex-col gap-11 py-[88px]">
           <div className="flex max-w-[760px] flex-col gap-3">
-            <p className="eyebrow m-0 text-ouro-escuro">Situações que atendemos</p>
+            <p className="eyebrow m-0 text-ouro-escuro">{p.situacoesEyebrow ?? "Situações que atendemos"}</p>
             <h2 className="m-0 font-title font-extrabold leading-[1.15]" style={{ fontSize: "clamp(28px, 3.4vw, 40px)" }}>
               {p.situacoesTitulo}
             </h2>
@@ -88,6 +96,8 @@ export default function AreaPage(p: AreaPageProps) {
           </div>
         </div>
       </section>
+
+      {p.extra}
 
       {/* DESTAQUE */}
       <section aria-label={p.destaque.eyebrow} className="bg-petroleo text-gelo">
@@ -134,9 +144,9 @@ export default function AreaPage(p: AreaPageProps) {
       <section className="bg-white">
         <div className="container-site grid grid-cols-1 items-start gap-12 py-[88px] lg:grid-cols-2">
           <div className="flex flex-col gap-5">
-            <p className="eyebrow m-0 text-ouro-escuro">Para adiantar</p>
+            <p className="eyebrow m-0 text-ouro-escuro">{p.documentosEyebrow ?? "Para adiantar"}</p>
             <h2 className="m-0 font-title font-extrabold leading-[1.15]" style={{ fontSize: "clamp(26px, 3vw, 36px)" }}>
-              Documentos que ajudam na análise
+              {p.documentosTitulo ?? "Documentos que ajudam na análise"}
             </h2>
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
               {p.documentos.map((d) => (
